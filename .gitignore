@@ -38,3 +38,14 @@ Thumbs.db
 # Logs
 *.log
 realto.txt
+
+# Segredos & Bancos locais
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.duckdb
+*.duckdb.wal
+*.sqlite
+*.sqlite3

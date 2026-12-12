@@ -1,10 +1,12 @@
 import os
+from pathlib import Path
 import pandas as pd
 import glob
 import json
 
-csv_dir = r"C:\Users\vanes\source\repos\nautical\1-lh_nautical_csv"
-output_file = r"C:\Users\vanes\source\repos\nautical\schema_info.json"
+BASE_DIR = Path(__file__).resolve().parent
+csv_dir = str(BASE_DIR / "1-lh_nautical_csv")
+output_file = str(BASE_DIR / "schema_info.json")
 
 all_files = glob.glob(os.path.join(csv_dir, "*.csv"))
 

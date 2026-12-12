@@ -37,7 +37,7 @@ def load_kpi(fname, col):
     try:
         df = pd.read_csv(os.path.join(REPORT_DIR, fname))
         return df[col].sum()
-    except:
+    except (FileNotFoundError, pd.errors.EmptyDataError, KeyError, ValueError, OSError):
         return 0
 
 def fmt(v, prefix='R$ ', suffix=''):
@@ -58,27 +58,27 @@ try:
     n_clientes = len(clv_df)
     best_client = clv_df.iloc[0]['legal_name'] if len(clv_df) > 0 else 'N/A'
     best_client_val = clv_df.iloc[0]['lucro_bruto'] if len(clv_df) > 0 else 0
-except:
+except (FileNotFoundError, pd.errors.EmptyDataError, KeyError, IndexError, ValueError, OSError):
     n_clientes = 0; best_client = 'N/A'; best_client_val = 0
 
 try:
     prej_df = pd.read_csv(os.path.join(REPORT_DIR, '03d_produtos_com_prejuizo.csv'))
     n_prejuizo = len(prej_df)
-except:
+except (FileNotFoundError, pd.errors.EmptyDataError, OSError):
     n_prejuizo = 0
 
 try:
     rfm_df = pd.read_csv(os.path.join(REPORT_DIR, '04b_segmentacao_rfm.csv'))
     n_champions = len(rfm_df[rfm_df['segmento'] == 'Champions'])
-except:
+except (FileNotFoundError, pd.errors.EmptyDataError, KeyError, OSError):
     n_champions = 0
 
 # FASE 2: DataFrames to HTML
 def df_to_html_snippet(fname, nrows=5):
     try:
         df = pd.read_csv(os.path.join(REPORT_DIR, fname))
-        return df.head(nrows).to_html(classes='data-table', index=False, border=0)
-    except:
+        return df.head(nrows).to_html(classes='data-table', index=False, border=0, escape=True)
+    except (FileNotFoundError, pd.errors.EmptyDataError, ValueError, OSError):
         return "<p class='no-data'>Tabela nao disponivel.</p>"
 
 html_fiscal = df_to_html_snippet('07d_risco_fiscal_por_mes.csv', nrows=12)

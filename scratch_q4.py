@@ -35,8 +35,8 @@ best_cat_id = int(best_cat['category_id'])
 cat_name = categories[categories['id'] == best_cat_id]['name'].values[0]
 
 print("=== TOP 10 CLIENTES ===")
-for _, row in top_10.iterrows():
-    print(f"Customer {int(row['customer_id'])} | Ticket: {row['ticket_medio']:.2f} | Categorias: {int(row['diversidade_categorias'])}")
+for row in top_10.itertuples(index=False):
+    print(f"Customer {int(row.customer_id)} | Ticket: {row.ticket_medio:.2f} | Categorias: {int(row.diversidade_categorias)}")
 
 print(f"\n=== CATEGORIA MAIS COMPRADA PELO TOP 10 ===")
 print(f"Categoria ID: {best_cat_id}")

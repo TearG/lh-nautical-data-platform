@@ -16,6 +16,7 @@ Objetivo    : Limpar, tipar e modelar os dados brutos em tabelas
 """
 
 import os
+import re
 import gc
 import pandas as pd
 from pathlib import Path
@@ -71,8 +72,10 @@ def save(df: pd.DataFrame, name: str) -> pd.DataFrame:
     # --- Escrita no DuckDB (adicional, nao substitui o CSV) ---
     if _db is not None:
         table_name = name.replace('.csv', '')
-        _db.execute(f"DROP TABLE IF EXISTS {table_name}")
-        _db.execute(f"CREATE TABLE {table_name} AS SELECT * FROM df")
+        if not re.fullmatch(r'[A-Za-z_][A-Za-z0-9_]*', table_name):
+            raise ValueError(f"Identificador SQL invalido: {table_name!r}")
+        _db.execute(f'DROP TABLE IF EXISTS "{table_name}"')
+        _db.execute(f'CREATE TABLE "{table_name}" AS SELECT * FROM df')
     print(f"  [SALVO] {name}: {len(df):,} linhas  |  RAM: {_ram_mb()}")
     return df
 
